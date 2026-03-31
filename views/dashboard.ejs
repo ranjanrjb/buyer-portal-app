@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <h2>Buyer Portal</h2>
+
+    <div style="display:flex; align-items:center; gap:20px;">
+      <span><%= user.name %></span>
+
+      <a href="/logout" style="display:flex; align-items:center; gap:6px; text-decoration:none; color:#444;">
+        <i data-lucide="log-out"></i>
+        Logout
+      </a>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <h2>Welcome back, <%= user.name %></h2>
+    <div class="subtitle">Role: <%= user.role %></div>
+
+    <!-- AVAILABLE PROPERTIES -->
+    <div class="section-title">Available Properties</div>
+
+    <div class="grid">
+      <% properties.forEach(function(p) { %>
+        <div class="card">
+          <h4><%= p.title %></h4>
+          <p><%= p.location %></p>
+          <p class="price"><%= p.price %></p>
+
+          <form action="/favourite" method="POST">
+  <input type="hidden" name="propertyId" value="<%= p.id %>">
+  <input type="hidden" name="token" value="<%= token %>">
+
+  <% if ((user.favourites || []).includes(p.id)) { %>
+    
+    <!-- SAVED (NO REMOVE HERE) -->
+    <button type="button" class="active">
+      <i data-lucide="heart"></i>
+      Saved
+    </button>
+
+  <% } else { %>
+
+    <!-- SAVE BUTTON -->
+    <button type="submit">
+      <i data-lucide="heart"></i>
+      Save
+    </button>
+
+  <% } %>
+</form>
+        </div>
+      <% }) %>
+    </div>
+
+    <!-- FAVOURITES -->
+    <div class="section-title" style="margin-top:40px;">My Favourites</div>
+
+    <div class="grid">
+      <% let favs = properties.filter(p => (user.favourites || []).includes(p.id)); %>
+
+      <% if (favs.length === 0) { %>
+        <div class="empty">
+          No favourites yet. Start saving properties.
+        </div>
+      <% } %>
+
+      <% favs.forEach(function(p) { %>
+        <div class="card">
+          <h4><%= p.title %></h4>
+          <p><%= p.location %></p>
+
+          <!-- REMOVE BUTTON -->
+          <form action="/favourite" method="POST">
+            <input type="hidden" name="propertyId" value="<%= p.id %>">
+            <input type="hidden" name="token" value="<%= token %>">
+
+            <button type="submit" class="remove-btn">
+  <i data-lucide="trash-2"></i>
+  Remove
+</button>
+          </form>
+        </div>
+      <% }) %>
+    </div>
+
+  </div>
+
+  <script>
+    lucide.createIcons();
+  </script>
+
+</body>
+</html>

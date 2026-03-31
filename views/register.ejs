@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Register</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+
+  <body>
+    <div class="auth-container">
+      <div class="auth-card">
+        <h2>Create account</h2>
+        <p class="subtitle">Start your journey</p>
+
+        <form action="/register" method="POST">
+          <div class="input-group">
+            <i data-lucide="user"></i>
+            <input name="name" placeholder="Full name" required />
+          </div>
+
+          <div class="input-group">
+            <i data-lucide="mail"></i>
+            <input name="email" placeholder="Email" required />
+          </div>
+
+          <div class="input-group">
+            <i data-lucide="lock"></i>
+            <input
+              name="password"
+              type="password"
+              placeholder="Password"
+              required
+            />
+          </div>
+
+          <button type="submit">Create account</button>
+        </form>
+
+        <p class="auth-link">
+          Already have an account? <a href="/login">Login</a>
+        </p>
+      </div>
+    </div>
+
+    <script>
+      lucide.createIcons();
+    </script>
+  </body>
+</html>
